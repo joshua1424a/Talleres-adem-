@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talleres de verano ADEM KIDS 2027 — Registro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2F5BFF; --navy:#14124A; --sun:#FFD23F; --pink:#FF4D8D; --mint:#22D3A6;
+  --white:#fff; --soft:#EEF2FF; --line:#B7C2F0; --err:#C62840;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{
+  margin:0; color:var(--navy); font:400 1.0625rem/1.55 Figtree,system-ui,sans-serif;
+  background-color:var(--blue);
+  background-image:radial-gradient(rgba(255,255,255,.22) 2px,transparent 2.5px);
+  background-size:26px 26px;
+  min-height:100vh; overflow-x:hidden;
+}
+.wrap{max-width:660px;margin:0 auto;padding:0 1.1rem 3rem;position:relative}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;text-align:center;padding:2.2rem 0 1.6rem;color:#fff}
+.logo{display:block;width:min(210px,58%);height:auto;margin:0 auto 1.1rem;opacity:.72}
+.kids{display:inline-block;margin:.3rem 0 0;padding:.25rem 1rem .3rem;border-radius:14px;background:var(--pink);color:var(--navy);border:3px solid var(--navy);font:700 clamp(1.3rem,6vw,1.8rem)/1.1 Fredoka,sans-serif;box-shadow:4px 4px 0 var(--navy);transform:rotate(1.5deg)}
+.date{display:inline-block;margin:0 0 1rem;padding:.4rem 1rem;border-radius:999px;background:#fff;color:var(--navy);font-weight:700;border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+h1{margin:0 0 1rem;font:700 clamp(2.6rem,12vw,4.4rem)/.95 Fredoka,sans-serif;letter-spacing:-.01em;text-shadow:4px 4px 0 var(--navy)}
+h1 .t1{display:block}
+h1 .t2{display:inline-block;margin-top:.5rem;padding:.1em .45em .18em;background:var(--sun);color:var(--navy);border:3px solid var(--navy);border-radius:.4em;transform:rotate(-3deg);text-shadow:none;box-shadow:5px 5px 0 var(--navy)}
+.lead{max-width:44ch;margin:1.1rem auto .9rem;font-size:1.12rem;font-weight:500}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.badge{padding:.4rem .85rem;border-radius:999px;background:var(--c,#fff);color:var(--navy);font-weight:600;border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy)}
+.badge:nth-child(odd){transform:rotate(-2deg)}
+.badge:nth-child(even){transform:rotate(2deg)}
+.shape{position:absolute;pointer-events:none;border:3px solid var(--navy)}
+.s1{width:54px;height:54px;border-radius:50%;background:var(--pink);top:1.4rem;left:-.3rem}
+.s2{width:44px;height:44px;background:var(--mint);border-radius:10px;top:7rem;right:-.2rem;transform:rotate(18deg)}
+.s3{width:0;height:0;border:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:42px solid var(--sun);top:2.6rem;right:2.2rem;filter:drop-shadow(0 0 0 var(--navy))}
+.s4{width:30px;height:30px;border-radius:50%;background:var(--sun);bottom:2rem;left:.8rem}
+@media (prefers-reduced-motion:no-preference){
+  .shape{animation:float 5s ease-in-out infinite alternate}
+  .s2{animation-delay:-1.5s}.s3{animation-delay:-3s}.s4{animation-delay:-2s}
+  @keyframes float{from{translate:0 0}to{translate:0 -14px}}
+  button.go{transition:transform .12s,box-shadow .12s}
+  button.go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--navy)}
+  button.go:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--navy)}
+}
+
+/* ---------- Tarjeta ---------- */
+form,.done{background:#fff;border:3px solid var(--navy);border-radius:26px;padding:1.4rem 1.2rem 1.6rem;box-shadow:8px 8px 0 var(--navy)}
+.sec{display:flex;align-items:center;gap:.6rem;margin:1.4rem 0 .9rem;font:700 1.25rem/1.1 Fredoka,sans-serif}
+.sec:first-of-type{margin-top:.2rem}
+.sec .ico{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:12px;border:2.5px solid var(--navy);background:var(--bg);font-size:1.3rem}
+.field{margin-bottom:1.05rem}
+label,legend{display:block;font-weight:600;margin-bottom:.3rem;padding:0}
+.hint{font-weight:400;color:#4B4F85;font-size:.92rem}
+input[type=text],input[type=tel],input[type=number],textarea{
+  width:100%;font:inherit;color:inherit;padding:.75rem .9rem;border:3px solid var(--line);border-radius:14px;background:var(--soft)}
+textarea{min-height:5rem;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 4px var(--sun)}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem}
+.chip{position:relative;display:block;margin:0}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chip .card{display:flex;align-items:center;gap:.55rem;padding:.7rem .8rem;border:3px solid var(--line);border-radius:16px;background:var(--soft);font-weight:600;min-height:3.4rem}
+.chip .card b{font-size:1.6rem;line-height:1}
+.chip .card small{display:block;font-weight:500;font-size:.85rem;opacity:.85}
+.chip[hidden]{display:none}
+.note{margin:.2rem 0 .7rem;font-size:.92rem;color:#4B4F85;font-weight:500}
+.chip input:checked+.card{background:var(--c);border-color:var(--navy);box-shadow:4px 4px 0 var(--navy);color:var(--navy)}
+.chip input:focus-visible+.card{outline:4px solid var(--sun);outline-offset:2px}
+.chip input:checked+.card::after{content:"✓";margin-left:auto;font-weight:800}
+.check{display:flex;gap:.65rem;align-items:flex-start;font-weight:500;margin-top:1.2rem;padding:.8rem;border-radius:14px;background:var(--soft)}
+.check input{width:1.4rem;height:1.4rem;margin-top:.1rem;accent-color:var(--navy);flex:none}
+.err{color:var(--err);font-size:.92rem;font-weight:600;margin:.3rem 0 0;min-height:1.2em}
+.bad{border-color:var(--err)!important}
+button.go{display:block;width:100%;margin-top:.6rem;padding:1rem;border:3px solid var(--navy);border-radius:18px;background:var(--sun);color:var(--navy);font:700 1.4rem Fredoka,sans-serif;cursor:pointer;box-shadow:5px 5px 0 var(--navy)}
+button.go:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+button[disabled]{opacity:.65;cursor:wait}
+button.alt{background:#fff;font-size:1.15rem}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.fail{color:var(--err);font-weight:600;margin:.8rem 0 0;text-align:center}
+.foot{text-align:center;color:#fff;font-weight:500;margin-top:1.4rem;font-size:.95rem}
+.flogo{display:block;width:120px;height:auto;margin:.8rem auto 0;opacity:.5}
+
+/* ---------- Éxito ---------- */
+.done{display:none;text-align:center}
+.done .big{font-size:4rem;line-height:1}
+.done h2{font:700 2rem/1.05 Fredoka,sans-serif;margin:.4rem 0 .6rem}
+.done p{margin:0 0 1rem}
+.confetti{position:fixed;top:-3rem;font-size:1.6rem;pointer-events:none;z-index:30;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+
+/* ---------- Animación grande de registro ---------- */
+.pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:rgba(20,18,74,.84);overflow:hidden}
+.pop[hidden]{display:none}
+.rays{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;margin:-75vmax 0 0 -75vmax;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,210,63,.38) 0 8deg,transparent 8deg 16deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 42%);mask-image:radial-gradient(circle,#000 0,transparent 42%)}
+.pop-card{position:relative;width:min(92vw,460px);background:#fff;border:4px solid var(--navy);border-radius:32px;box-shadow:10px 10px 0 var(--navy);padding:0 1.4rem 1.5rem;text-align:center}
+.pop-ico{position:relative;width:150px;height:150px;margin:-4.5rem auto .5rem}
+.pop-ico::before,.pop-ico::after{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid var(--mint);opacity:0}
+.pop-svg{position:relative;width:150px;height:150px;display:block}
+.pop-svg .c{fill:var(--mint);stroke:var(--navy);stroke-width:5}
+.pop-svg .t{fill:none;stroke:var(--navy);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.pop-card h2{margin:.2rem 0 .5rem;font:700 clamp(2.3rem,11vw,3.2rem)/1 Fredoka,sans-serif}
+.pop-sub{margin:0 0 .3rem;font-weight:700;font-size:1.25rem;overflow-wrap:anywhere}
+.pop-msg{margin:0 0 1.1rem;font-weight:500}
+.reglist{list-style:none;margin:.2rem 0 1.1rem;padding:0;text-align:left}
+.reglist li{padding:.5rem .8rem;margin-bottom:.4rem;border-radius:12px;background:var(--soft);font-weight:600;overflow-wrap:anywhere}
+.reglist li::before{content:"✅ "}
+@media (prefers-reduced-motion:no-preference){
+  .pop:not([hidden]){animation:fadeIn .25s both}
+  .pop-card{animation:boom .75s cubic-bezier(.2,1.5,.4,1) both}
+  .rays{animation:spin 14s linear infinite}
+  .pop-svg .c{transform-origin:60px 60px;animation:pulse .7s .1s cubic-bezier(.2,1.6,.4,1) both}
+  .pop-svg .t{stroke-dasharray:90;stroke-dashoffset:90;animation:draw .5s .55s ease-out forwards}
+  .pop-ico::before{animation:ring 1.5s .5s ease-out infinite}
+  .pop-ico::after{animation:ring 1.5s 1.25s ease-out infinite}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes boom{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.1);opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="shape s1" aria-hidden="true"></span>
+    <span class="shape s2" aria-hidden="true"></span>
+    <span class="shape s3" aria-hidden="true"></span>
+    <span class="shape s4" aria-hidden="true"></span>
+    <img class="logo" src="logo.png" alt="ADEM Ministerios" width="900" height="296">
+    <h1><span class="t1">Talleres</span><span class="t2">de verano</span></h1>
+    <p class="kids" id="kids"></p>
+    <p class="lead" id="lead"></p>
+    <p class="date" id="date"></p>
+    <div class="badges" id="badges"></div>
+  </header>
+
+  <form id="f" novalidate>
+    <div class="sec" style="--bg:var(--sun)"><span class="ico" aria-hidden="true">🧒</span>Sobre el niño o niña</div>
+    <div class="field">
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" type="text" autocomplete="off" maxlength="80" required>
+      <p class="err" data-for="nombre"></p>
+    </div>
+    <div class="field">
+      <label for="edad">Edad</label>
+      <input id="edad" type="number" min="3" max="15" inputmode="numeric" style="max-width:7rem" required>
+      <p class="err" data-for="edad"></p>
+    </div>
+
+    <div class="sec" style="--bg:var(--mint)"><span class="ico" aria-hidden="true">👨‍👩‍👧</span>Sobre el apoderado</div>
+    <div class="field">
+      <label for="apoderado">Nombre del padre, madre o apoderado</label>
+      <input id="apoderado" type="text" autocomplete="name" maxlength="80" required>
+      <p class="err" data-for="apoderado"></p>
+    </div>
+    <div class="field">
+      <label for="telefono">Teléfono o WhatsApp <span class="hint">para avisarte de horarios</span></label>
+      <input id="telefono" type="tel" autocomplete="tel" maxlength="20" inputmode="tel" required>
+      <p class="err" data-for="telefono"></p>
+    </div>
+
+    <div class="sec" style="--bg:var(--pink)"><span class="ico" aria-hidden="true">🚀</span>Talleres</div>
+    <fieldset class="field">
+      <legend>¿En qué taller lo o la inscribes? <span class="hint">Un taller por niño o niña</span></legend>
+      <p class="note" id="ageNote"></p>
+      <div class="chips" id="chips" role="radiogroup"></div>
+      <p class="err" data-for="taller"></p>
+    </fieldset>
+
+    <div class="field">
+      <label for="notas">Alergias o algo que debamos saber <span class="hint">(opcional)</span></label>
+      <textarea id="notas" maxlength="400"></textarea>
+    </div>
+    <div class="field">
+      <label for="fuente">¿Cómo se enteraron? <span class="hint">(opcional)</span></label>
+      <input id="fuente" type="text" maxlength="40" placeholder="Folleto, un amigo, redes…">
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label>No llenar <input id="website" type="text" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <label class="check"><input id="ok" type="checkbox">
+      <span>Autorizo que usen estos datos solo para organizar los talleres.</span></label>
+    <p class="err" data-for="ok"></p>
+
+    <button type="submit" id="send" class="go">¡Quiero registrarme!</button>
+    <p class="fail" id="fail" role="alert" hidden></p>
+  </form>
+
+  <section class="done" id="done" tabindex="-1" aria-live="polite">
+    <div class="big" aria-hidden="true">🎉</div>
+    <h2>¡Registro recibido!</h2>
+    <ul class="reglist" id="regList"></ul>
+    <p id="doneMsg"></p>
+    <button type="button" class="go alt" id="another">Registrar a otro niño o niña</button>
+    <p class="hint" style="margin:.8rem 0 0">Tus datos de contacto se conservan: solo cambia el nombre, la edad y el taller.</p>
+  </section>
+
+  <div class="pop" id="pop" role="alertdialog" aria-modal="true" aria-labelledby="popTitle" hidden>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="pop-card">
+      <div class="pop-ico" aria-hidden="true">
+        <svg class="pop-svg" viewBox="0 0 120 120"><circle class="c" cx="60" cy="60" r="54"/><path class="t" d="M33 62 L52 81 L87 41"/></svg>
+      </div>
+      <h2 id="popTitle">¡Registro exitoso!</h2>
+      <p class="pop-sub" id="popSub"></p>
+      <p class="pop-msg" id="popMsg"></p>
+      <button type="button" class="go" id="popBtn">¡Continuar!</button>
+    </div>
+  </div>
+
+  <p class="foot" id="foot"></p>
+  <img class="flogo" src="logo.png" alt="" aria-hidden="true">
+</div>
+
+<script>
+/* ====== EDITA SOLO ESTA PARTE ====== */
+const CONFIG = {
+  scriptUrl: "PEGA_AQUI_LA_URL_DE_TU_APPS_SCRIPT",   // termina en /exec
+  programa: "ADEM KIDS 2027",
+  inicio: "Inicio: 10 de enero de 2027",
+  texto: "Un verano para crear, descubrir y hacer nuevos amigos. ¡Cupos limitados!",
+  // n = nombre, e = emoji, c = color, min/max = edades (se muestran según la edad del niño)
+  talleres: [
+    { n: "Manualidades, arte y mini chef", e: "🎨", c: "#FF8FB6", min: 3, max: 6 },
+    { n: "Repostería y jabonería",         e: "🧁", c: "#FFD23F", min: 7, max: 15 },
+    { n: "Experimentos y robótica",        e: "🤖", c: "#7FA1FF", min: 7, max: 15 }
+  ],
+  mensajeFinal: "Te escribiremos por WhatsApp para confirmar el cupo. ¡Nos vemos el 10 de enero!",
+  pie: "¡Te esperamos en ADEM KIDS!"
+};
+/* ==================================== */
+
+const $ = id => document.getElementById(id);
+const origen = new URLSearchParams(location.search).get("o") || "directo"; // ?o=folleto  ?o=local
+
+$("kids").textContent = CONFIG.programa;
+$("date").textContent = "📅 " + CONFIG.inicio;
+$("lead").textContent = CONFIG.texto;
+$("foot").textContent = CONFIG.pie;
+
+CONFIG.talleres.forEach(t => {
+  const b = document.createElement("span");
+  b.className = "badge"; b.style.setProperty("--c", t.c); b.textContent = t.e + " " + t.n;
+  $("badges").appendChild(b);
+
+  const l = document.createElement("label"); l.className = "chip"; l.style.setProperty("--c", t.c);
+  const i = document.createElement("input"); i.type = "radio"; i.name = "taller"; i.value = t.n;
+  const card = document.createElement("span"); card.className = "card";
+  const em = document.createElement("b"); em.textContent = t.e;
+  const tx = document.createElement("span"); tx.textContent = t.n;
+  const sm = document.createElement("small"); sm.textContent = t.min + " a " + t.max + " años";
+  tx.appendChild(sm);
+  card.append(em, tx); l.append(i, card); l.dataset.min = t.min; l.dataset.max = t.max;
+  $("chips").appendChild(l);
+});
+
+// Muestra solo los talleres que corresponden a la edad escrita
+function filterByAge(){
+  const e = parseInt($("edad").value,10);
+  const note = $("ageNote"); let shown = 0;
+  document.querySelectorAll("#chips .chip").forEach(l => {
+    const ok = isNaN(e) || (e >= +l.dataset.min && e <= +l.dataset.max);
+    l.hidden = !ok;
+    if (!ok) l.querySelector("input").checked = false; else shown++;
+  });
+  note.textContent = isNaN(e) ? "Escribe la edad y te mostramos los talleres que le corresponden."
+    : shown ? "Talleres para " + e + (e === 1 ? " año:" : " años:")
+    : "Los talleres son para niños de 3 a 15 años.";
+}
+$("edad").addEventListener("input", filterByAge);
+filterByAge();
+
+function fail(field, msg){
+  document.querySelector(`[data-for="${field}"]`).textContent = msg;
+  const el = $(field); if (el) el.classList.add("bad");
+}
+function resetErrors(){
+  document.querySelectorAll(".err").forEach(e=>e.textContent="");
+  document.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad"));
+  $("fail").hidden = true;
+}
+function validate(){
+  resetErrors(); let first = null;
+  const bad = (f,m,el)=>{fail(f,m); first = first || el || $(f) || $("send");};
+  if ($("nombre").value.trim().length < 3) bad("nombre","Escribe el nombre completo.");
+  const e = parseInt($("edad").value,10);
+  if (!(e>=3 && e<=15)) bad("edad","Los talleres son para niños de 3 a 15 años.");
+  if ($("apoderado").value.trim().length < 3) bad("apoderado","Escribe el nombre del apoderado.");
+  if ($("telefono").value.replace(/\D/g,"").length < 7) bad("telefono","Escribe un teléfono válido.");
+  if (!document.querySelector("#chips input:checked")) bad("taller","Elige un taller para continuar.", document.querySelector("#chips .chip:not([hidden]) input"));
+  if (!$("ok").checked) bad("ok","Marca la casilla para continuar.");
+  if (first) first.focus();
+  return !first;
+}
+
+function confetti(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const set = ["🎉","⭐","🤖","🧪","🎨","🧁","🎈","✨","🚀"];
+  for (let k = 0; k < 70; k++){
+    const s = document.createElement("span"); s.className = "confetti";
+    s.textContent = set[k % set.length];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.fontSize = (1.8 + Math.random()*1.8) + "rem";
+    s.style.animationDuration = (2.4 + Math.random()*2) + "s";
+    s.style.animationDelay = (Math.random()*.9) + "s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(), 7000);
+  }
+}
+
+const registered = [];
+let popTimer = null;
+
+function renderDone(){
+  $("doneMsg").textContent = CONFIG.mensajeFinal;
+  const ul = $("regList"); ul.textContent = "";
+  registered.forEach(r => {
+    const li = document.createElement("li");
+    li.textContent = r.nombre + (r.taller ? " — " + r.taller : "");
+    ul.appendChild(li);
+  });
+}
+function showPop(r){
+  $("popSub").textContent = r.nombre + (r.taller ? " · " + r.taller : "");
+  $("popMsg").textContent = CONFIG.inicio + ". ¡Te esperamos!";
+  $("pop").hidden = false; $("popBtn").focus(); confetti();
+  clearTimeout(popTimer); popTimer = setTimeout(closePop, 4800);
+}
+function closePop(){
+  clearTimeout(popTimer);
+  if ($("pop").hidden) return;
+  $("pop").hidden = true;
+  $("done").style.display = "block"; $("done").focus();
+  scrollTo({top:0,behavior:"smooth"});
+}
+$("popBtn").addEventListener("click", closePop);
+$("pop").addEventListener("click", e => { if (e.target === $("pop")) closePop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePop(); });
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (!validate()) return;
+  const btn = $("send"); btn.disabled = true; btn.textContent = "Enviando…";
+  const data = {
+    nombre: $("nombre").value, edad: $("edad").value, apoderado: $("apoderado").value,
+    telefono: $("telefono").value, notas: $("notas").value, fuente: $("fuente").value,
+    talleres: [...document.querySelectorAll("#chips input:checked")].map(i=>i.value),
+    website: $("website").value, origen
+  };
+  try{
+    // text/plain evita el preflight CORS de Apps Script
+    await fetch(CONFIG.scriptUrl, {method:"POST", mode:"no-cors", body: JSON.stringify(data)});
+    const reg = { nombre: data.nombre.trim(), taller: data.talleres[0] || "" };
+    registered.push(reg); renderDone();
+    $("f").style.display = "none"; showPop(reg);
+  }catch(_){
+    $("fail").textContent = "No se pudo enviar. Revisa tu internet e inténtalo otra vez.";
+    $("fail").hidden = false;
+  }finally{
+    btn.disabled = false; btn.textContent = "¡Quiero registrarme!";
+  }
+});
+
+// Hermanos: conserva los datos del apoderado
+$("another").addEventListener("click", () => {
+  ["nombre","edad","notas"].forEach(i=>$(i).value="");
+  document.querySelectorAll("#chips input").forEach(c=>c.checked=false);
+  resetErrors(); filterByAge();
+  $("done").style.display = "none"; $("f").style.display = "block"; $("nombre").focus();
+});
+</script>
+</body>
+</html>
