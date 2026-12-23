@@ -2,149 +2,204 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14124A">
 <title>Panel de profesores — ADEM KIDS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#14124A; --blue:#2F5BFF; --sun:#FFD23F; --bg:#F3F6FF; --card:#fff; --line:#D3DBF5; --soft:#EEF2FF; --muted:#4B4F85;
-  --ok:#0F8F66; --okbg:#D9F5EA; --late:#8A5200; --latebg:#FFEBC2; --bad:#C62840; --badbg:#FFE0E5;
+  --navy:#14124A; --blue:#2F5BFF; --sun:#FFD23F; --bg:#F4F7FF; --line:#D3DBF5; --soft:#EEF2FF; --muted:#4B4F85;
+  --ok:#0E8A62; --okbg:#D9F5EA; --late:#8A5200; --latebg:#FFEBC2; --bad:#C62840; --badbg:#FFE0E5; --c:#7FA1FF;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--navy);font:400 1.0625rem/1.5 Figtree,system-ui,sans-serif}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--navy);font:400 1rem/1.5 Figtree,system-ui,sans-serif}
 button,input{font:inherit;color:inherit}
-.top{display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;background:var(--navy);color:#fff}
-.top img{height:30px;width:auto;opacity:.9}
-.top .tt{font:700 1.15rem Fredoka,sans-serif;flex:1}
-.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:10px;padding:.35rem .8rem;cursor:pointer;font-weight:600}
-.wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 8rem}
-.card{background:var(--card);border:2px solid var(--navy);border-radius:18px;padding:1.2rem;box-shadow:5px 5px 0 var(--navy)}
-.narrow{max-width:420px;margin:2rem auto}
-h1{font:700 1.7rem/1.1 Fredoka,sans-serif;margin:0 0 .4rem}
-label{display:block;font-weight:600;margin:.8rem 0 .25rem}
-input[type=text],input[type=password],input[type=date]{width:100%;padding:.7rem .8rem;border:2px solid var(--line);border-radius:12px;background:#fff}
-input:focus{outline:3px solid var(--sun);border-color:var(--navy)}
-.btn{display:inline-block;padding:.75rem 1.1rem;border:2px solid var(--navy);border-radius:14px;background:var(--sun);font-weight:700;cursor:pointer;min-height:46px}
-.btn.sec{background:#fff}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+
+/* ---------- Entrada ---------- */
+#login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:1.5rem 1.1rem;background:var(--navy)}
+#login .logo{width:min(230px,62%);height:auto;opacity:.92}
+.lcard{width:100%;max-width:400px;background:#fff;border:3px solid var(--sun);border-radius:24px;padding:1.4rem 1.2rem 1.5rem}
+.lcard h1{font:700 1.7rem/1.1 Fredoka,sans-serif;margin:0 0 .3rem}
+.lcard p{margin:0 0 .6rem;color:var(--muted)}
+label{display:block;font-weight:700;margin:.9rem 0 .3rem}
+.inp{width:100%;min-height:54px;padding:.6rem .9rem;border:3px solid var(--line);border-radius:14px;background:#fff;font-size:1.05rem}
+.inp:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px var(--sun)}
+.pw{position:relative}.pw .inp{padding-right:5.2rem}
+.pw button{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);min-height:42px;padding:0 .7rem;border:0;background:var(--soft);border-radius:10px;font-weight:700}
+.btn{display:block;width:100%;min-height:56px;margin-top:1.1rem;border:3px solid var(--navy);border-radius:16px;background:var(--sun);font:700 1.15rem Fredoka,sans-serif}
+.btn.sec{background:#fff;margin-top:.7rem;font:700 1rem Figtree,sans-serif}
 .btn[disabled]{opacity:.6;cursor:wait}
-.btn.full{width:100%;margin-top:1rem}
-.err{color:var(--bad);font-weight:600;min-height:1.4em;margin:.6rem 0 0}
-.check{display:flex;gap:.5rem;align-items:center;font-weight:500;margin-top:.8rem}
-.check input{width:1.2rem;height:1.2rem}
+.err{color:var(--bad);font-weight:700;min-height:1.5em;margin:.7rem 0 0}
+#cargando{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:var(--navy);color:#fff;font:700 1.3rem Fredoka,sans-serif}
 
-/* controles */
-.talleres{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
-.tb{padding:.55rem .9rem;border:2px solid var(--line);border-radius:999px;background:#fff;font-weight:600;cursor:pointer;min-height:44px}
-.tb.on{background:var(--c,var(--sun));border-color:var(--navy);box-shadow:3px 3px 0 var(--navy)}
-.row2{display:grid;grid-template-columns:1fr;gap:.6rem}
-@media(min-width:600px){.row2{grid-template-columns:200px 1fr}}
-.row2 label{margin:0 0 .2rem}
-.tabs{display:flex;gap:.4rem;margin:1rem 0 .8rem;border-bottom:3px solid var(--navy)}
-.tab{flex:1;padding:.6rem;border:2px solid var(--navy);border-bottom:0;border-radius:12px 12px 0 0;background:#fff;font-weight:700;cursor:pointer}
-.tab.on{background:var(--navy);color:#fff}
-.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem}
-.tools input{flex:1;min-width:10rem}
+/* ---------- Encabezado ---------- */
+.bar{position:sticky;top:0;z-index:6;background:#fff;border-bottom:5px solid var(--c);padding:.55rem .9rem;padding-top:calc(.55rem + env(safe-area-inset-top));display:flex;align-items:center;gap:.6rem}
+.bar .ttl{flex:1;min-width:0}
+.bar h1{font:700 1.2rem/1.15 Fredoka,sans-serif;margin:0;overflow-wrap:anywhere}
+.bar .sub{color:var(--muted);font-size:.88rem;font-weight:600}
+.ib{flex:none;width:46px;height:46px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:1.25rem;display:grid;place-items:center}
+.wrap{max-width:720px;margin:0 auto;padding:.9rem .9rem calc(9.5rem + env(safe-area-inset-bottom))}
 
-/* tarjeta alumno */
-.al{background:#fff;border:2px solid var(--line);border-left-width:8px;border-radius:16px;padding:.8rem;margin-bottom:.7rem}
-.al.s-Presente{border-color:var(--ok)} .al.s-Tarde{border-color:#E09A00} .al.s-Faltó{border-color:var(--bad)}
-.al-top{display:flex;gap:.7rem;align-items:flex-start}
-.num{flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--soft);font-weight:700;font-size:.9rem}
-.nm{font-weight:700;font-size:1.12rem;line-height:1.2;overflow-wrap:anywhere}
-.meta{color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
-.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0 0}
-.chip{padding:.2rem .65rem;border-radius:999px;font-size:.88rem;font-weight:600;background:var(--soft);text-decoration:none;color:var(--navy)}
-.chip.link{border:2px solid var(--line);background:#fff}
-.chip.alerg{background:var(--badbg);color:var(--bad);overflow-wrap:anywhere}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.6rem}
-.sb{min-height:48px;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}
+/* ---------- Fecha ---------- */
+.datebar{display:flex;gap:.5rem;align-items:stretch}
+.arrow{flex:none;width:56px;border:3px solid var(--navy);border-radius:16px;background:#fff;font-size:1.3rem;font-weight:800}
+.datepick{position:relative;flex:1;min-height:56px;display:grid;place-items:center;padding:.3rem .5rem;background:#fff;border:3px solid var(--navy);border-radius:16px;text-align:center;font-weight:800;line-height:1.2}
+.datepick small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.datepick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.hoybtn{margin-top:.5rem;width:100%;min-height:44px;border:2px dashed var(--navy);border-radius:12px;background:transparent;font-weight:700}
+
+/* ---------- Progreso ---------- */
+.prog{margin:.9rem 0;padding:.8rem;background:#fff;border:2px solid var(--line);border-radius:16px}
+.prog .t{display:flex;justify-content:space-between;font-weight:800}
+.bar2{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:.5rem 0}
+.bar2 i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .25s}
+.cnt{display:flex;flex-wrap:wrap;gap:.4rem;font-weight:700;font-size:.9rem}
+.cnt span{padding:.1rem .6rem;border-radius:99px;background:var(--soft)}
+.tema{margin-bottom:.9rem}
+.tema summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+
+/* ---------- Niños ---------- */
+.al{background:#fff;border:2px solid var(--line);border-left:10px solid var(--line);border-radius:18px;padding:.85rem;margin-bottom:.8rem}
+.al.s-Presente{border-left-color:var(--ok);border-color:var(--ok)}
+.al.s-Tarde{border-left-color:#E09A00;border-color:#E09A00}
+.al.s-Faltó{border-left-color:var(--bad);border-color:var(--bad)}
+.al-top{display:flex;gap:.7rem;align-items:center}
+.num{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--soft);font-weight:800;font-size:.9rem}
+.nm{font-weight:800;font-size:1.15rem;line-height:1.2;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.alerg{margin-top:.6rem;padding:.5rem .7rem;background:var(--badbg);color:var(--bad);border-radius:12px;font-weight:700;overflow-wrap:anywhere}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:.7rem}
+.sb{min-height:62px;border:3px solid var(--line);border-radius:14px;background:#fff;font-weight:800;line-height:1.15;padding:.3rem}
+.sb span{display:block;font-size:1.4rem}
 .sb.on.sb-Presente{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .sb.on.sb-Tarde{background:var(--latebg);border-color:#E09A00;color:var(--late)}
 .sb.on.sb-Faltó{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-details{margin-top:.5rem} summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--muted)}
-details input{margin-top:.4rem}
-.vacio{padding:1.5rem;text-align:center;background:#fff;border:2px dashed var(--line);border-radius:16px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.6rem}
+.act{flex:1;min-width:6.5rem;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.3rem;border:2px solid var(--line);border-radius:12px;background:var(--soft);font-weight:700;font-size:.92rem;text-decoration:none;color:var(--navy)}
+.nota{margin-top:.6rem}
+.vacio{padding:1.6rem 1rem;text-align:center;background:#fff;border:3px dashed var(--line);border-radius:18px;color:var(--muted);font-weight:600}
 
-/* resumen */
-.tw{overflow-x:auto;background:#fff;border:2px solid var(--line);border-radius:14px}
-table{border-collapse:collapse;width:100%;min-width:480px}
-th,td{padding:.55rem .7rem;border-bottom:1px solid var(--line);text-align:center}
-th{background:var(--navy);color:#fff;font-weight:600;font-size:.92rem}
-td:first-child,th:first-child{text-align:left}
-h2{font:700 1.2rem Fredoka,sans-serif;margin:1.4rem 0 .5rem}
+/* ---------- Historial ---------- */
+h2{font:700 1.25rem Fredoka,sans-serif;margin:1.2rem 0 .6rem}
+.hi{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.7rem .8rem;margin-bottom:.55rem}
+.hi .r{display:flex;justify-content:space-between;gap:.6rem;align-items:center;font-weight:800}
+.pct{flex:none;padding:.1rem .65rem;border-radius:99px;font-weight:800}
+.pct.g{background:var(--okbg);color:var(--ok)}.pct.y{background:var(--latebg);color:var(--late)}.pct.r{background:var(--badbg);color:var(--bad)}.pct.n{background:var(--soft);color:var(--muted)}
+.hi .d{color:var(--muted);font-size:.9rem}
+.clase{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:.7rem .8rem;margin-bottom:.55rem}
+.clase b{display:block}.clase span{color:var(--muted);font-size:.9rem}
 
-/* barra de guardado */
-.savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--navy);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom));z-index:5}
-.savebar .in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
-.cnt{display:flex;flex-wrap:wrap;gap:.35rem;font-weight:700;font-size:.92rem}
-.cnt span{padding:.15rem .55rem;border-radius:999px;background:var(--soft)}
-.status{width:100%;font-weight:600;font-size:.92rem;min-height:1.2em}
-.status.ok{color:var(--ok)} .status.bad{color:var(--bad)} .status.warn{color:var(--late)}
+/* ---------- Pie fijo ---------- */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#fff;border-top:3px solid var(--navy);padding-bottom:env(safe-area-inset-bottom)}
+.status{min-height:42px;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.35rem .6rem;font-weight:800;font-size:.95rem;background:var(--okbg);color:var(--ok)}
+.status.pend,.status.saving{background:var(--latebg);color:var(--late)}
+.status.err{background:var(--badbg);color:var(--bad)}
+.status button{min-height:36px;padding:0 .8rem;border:2px solid currentColor;border-radius:10px;background:#fff;font-weight:800;color:inherit}
+.tabs{display:grid;grid-template-columns:1fr 1fr}
+.tab{min-height:58px;border:0;background:#fff;font-weight:800;font-size:1rem}
+.tab.on{background:var(--navy);color:#fff}
+
+/* ---------- Ayuda ---------- */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,18,74,.8);display:grid;place-items:center;padding:1rem;overflow:auto}
+.mcard{width:100%;max-width:430px;background:#fff;border-radius:24px;border:3px solid var(--sun);padding:1.3rem 1.2rem}
+.mcard h2{margin:0 0 .6rem}
+.mcard ol{margin:0 0 .4rem;padding-left:0;list-style:none;counter-reset:p}
+.mcard li{counter-increment:p;display:flex;gap:.7rem;margin-bottom:.8rem;align-items:flex-start}
+.mcard li::before{content:counter(p);flex:none;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800}
 
 #printArea{display:none}
 @media print{
   body.printing > *:not(#printArea){display:none!important}
-  body.printing #printArea{display:block;padding:0;color:#000}
-  .pt{min-width:0;font-size:11pt} .pt th{background:#eee;color:#000} .pt td,.pt th{border:1px solid #444;padding:.35rem}
+  body.printing #printArea{display:block;color:#000;background:#fff}
+  .pt{border-collapse:collapse;width:100%;font-size:11pt}.pt th,.pt td{border:1px solid #444;padding:.3rem;text-align:left}.pt th{background:#eee}
 }
-@media (prefers-reduced-motion:no-preference){.btn,.tb,.sb{transition:background .12s}}
+@media (min-width:700px){.wrap{padding-top:1.4rem}.sb{min-height:68px}}
+@media (prefers-reduced-motion:reduce){.bar2 i{transition:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <img src="logo.png" alt="ADEM Ministerios">
-  <span class="tt">Panel de profesores</span>
-  <button class="ghost" id="logout" hidden>Salir</button>
-</header>
+
+<div id="cargando" hidden>Cargando tu salón…</div>
 
 <!-- ============ ENTRADA ============ -->
-<main id="login" class="wrap">
-  <form id="loginForm" class="card narrow" novalidate>
+<section id="login">
+  <img class="logo" src="logo.png" alt="ADEM Ministerios">
+  <form id="loginForm" class="lcard" novalidate>
     <h1>¡Hola, profe! 👋</h1>
-    <p style="margin:0;color:var(--muted)">Entra con el código que te dio el coordinador.</p>
-    <label for="prof">Tu nombre</label>
-    <input id="prof" type="text" autocomplete="name" maxlength="60">
-    <label for="pin">Código de acceso</label>
-    <input id="pin" type="password" autocomplete="current-password">
-    <label class="check"><input id="rec" type="checkbox" checked> Recordarme en este dispositivo</label>
+    <p>Entra para pasar lista a tu salón.</p>
+    <label for="usr">Tu usuario</label>
+    <input class="inp" id="usr" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ej.: johanna">
+    <label for="clv">Tu clave</label>
+    <div class="pw">
+      <input class="inp" id="clv" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+      <button type="button" id="verClv" aria-label="Mostrar u ocultar la clave">👁 Ver</button>
+    </div>
     <p class="err" id="loginErr" role="alert"></p>
-    <button class="btn full" id="loginBtn" type="submit">Entrar</button>
+    <button class="btn" id="loginBtn" type="submit">Entrar</button>
   </form>
-</main>
+</section>
 
 <!-- ============ PANEL ============ -->
-<main id="app" class="wrap" hidden>
-  <div class="talleres" id="talleres" role="group" aria-label="Taller"></div>
-  <div class="row2">
-    <div><label for="fecha">Fecha de la clase</label><input id="fecha" type="date"></div>
-    <div><label for="tema">Tema o notas de la clase <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><input id="tema" type="text" maxlength="300" placeholder="Ej.: Circuitos con LED"></div>
-  </div>
+<div id="app" hidden>
+  <header class="bar" id="bar">
+    <div class="ttl"><h1 id="hTitulo"></h1><div class="sub" id="hSub"></div></div>
+    <button class="ib" id="btnRefrescar" type="button" aria-label="Actualizar la lista">🔄</button>
+    <button class="ib" id="btnAyuda" type="button" aria-label="Ayuda">❓</button>
+    <button class="ib" id="btnSalir" type="button" aria-label="Salir">🚪</button>
+  </header>
 
-  <div class="tabs" role="tablist">
-    <button class="tab on" id="tabLista" role="tab" type="button">✅ Pasar lista</button>
-    <button class="tab" id="tabResumen" role="tab" type="button">📊 Resumen</button>
-  </div>
+  <main class="wrap">
+    <section id="vLista">
+      <div class="datebar">
+        <button class="arrow" id="ayer" type="button" aria-label="Día anterior">◀</button>
+        <label class="datepick"><span id="fechaTxt"></span><small>Toca para cambiar el día</small><input id="fecha" type="date" aria-label="Fecha de la clase"></label>
+        <button class="arrow" id="manana" type="button" aria-label="Día siguiente">▶</button>
+      </div>
+      <button class="hoybtn" id="hoyBtn" type="button" hidden>↩ Volver a hoy</button>
 
-  <section id="vLista">
-    <div class="tools">
-      <input id="buscar" type="text" placeholder="🔍 Buscar niño o niña…" aria-label="Buscar">
-      <button class="btn sec" id="todos" type="button">Todos presentes</button>
-      <button class="btn sec" id="imprimir" type="button">🖨️ Imprimir</button>
-    </div>
-    <div id="lista"></div>
-  </section>
+      <div class="prog" id="prog">
+        <div class="t"><span id="progTxt"></span></div>
+        <div class="bar2"><i id="progBar"></i></div>
+        <div class="cnt" id="cnt"></div>
+      </div>
 
-  <section id="vResumen" hidden></section>
-</main>
+      <details class="tema">
+        <summary>📝 ¿Qué hicieron hoy? (opcional)</summary>
+        <input class="inp" id="tema" type="text" maxlength="300" placeholder="Ej.: Circuitos con LED">
+      </details>
 
-<div class="savebar" id="savebar" hidden>
-  <div class="in">
-    <div class="cnt" id="cnt" aria-live="polite"></div>
-    <button class="btn" id="guardar" type="button">💾 Guardar asistencia</button>
-    <div class="status" id="status" role="status"></div>
+      <button class="btn sec" id="todos" type="button" style="margin:0 0 .9rem">✅ Marcar a todos como «Vino»</button>
+      <div id="lista"></div>
+    </section>
+
+    <section id="vHist" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab on" id="tabLista" type="button">📋 Pasar lista</button>
+      <button class="tab" id="tabHist" type="button">📊 Historial</button>
+    </nav>
+  </footer>
+</div>
+
+<div class="modal" id="ayuda" hidden role="dialog" aria-modal="true" aria-labelledby="ayudaT">
+  <div class="mcard">
+    <h2 id="ayudaT">Así de fácil 👇</h2>
+    <ol>
+      <li><span>Toca <b>✅ Vino</b>, <b>⏰ Tarde</b> o <b>❌ No vino</b> en cada niño.</span></li>
+      <li><span>Todo se <b>guarda solo</b>. Abajo debe decir «Todo guardado».</span></li>
+      <li><span>Para otro día, usa las flechas <b>◀ ▶</b> o toca la fecha.</span></li>
+      <li><span>Si sale una franja roja ⚠️, revisa tu internet y toca <b>Reintentar</b>.</span></li>
+    </ol>
+    <button class="btn" id="ayudaOk" type="button">¡Entendido!</button>
   </div>
 </div>
 
@@ -153,18 +208,24 @@ h2{font:700 1.2rem Fredoka,sans-serif;margin:1.4rem 0 .5rem}
 <script>
 /* ====== EDITA SOLO ESTA PARTE ====== */
 const CONFIG = {
-  scriptUrl: "https://script.google.com/macros/s/AKfycbweNQnNzk5lVWHtMfdU3hQtcbne_FznQGzCJ-2D3xQqVBPMdGyNYgtNeGrx21wxB3by/exec",   // termina en /exec
-  // Los nombres (n) deben ser IDÉNTICOS a los del formulario de registro
-  talleres: [
-    { n: "Manualidades, arte y mini chef", e: "🎨", c: "#FF8FB6" },
-    { n: "Repostería y jabonería",         e: "🧁", c: "#FFD23F" },
-    { n: "Experimentos y robótica",        e: "🤖", c: "#7FA1FF" }
-  ]
+  scriptUrl: "PEGA_AQUI_LA_URL_DEL_SCRIPT_DE_PROFESORES",   // termina en /exec
+  // Emoji y color de cada taller (el nombre debe ser idéntico al del formulario de registro)
+  talleres: {
+    "Manualidades, arte y mini chef": { e: "🎨", c: "#FF8FB6" },
+    "Repostería y jabonería":         { e: "🧁", c: "#FFD23F" },
+    "Experimentos y robótica":        { e: "🤖", c: "#7FA1FF" }
+  }
 };
 /* ==================================== */
 
 const $ = id => document.getElementById(id);
-const state = { pin:"", nombre:"", data:{alumnos:[],asistencias:[],clases:[]}, taller:"", fecha:"", marks:{}, dirty:false, vista:"lista", buscar:"" };
+const state = { token:"", perfil:null, data:{alumnos:[],asistencias:[],clases:[]}, fecha:"", marks:{}, tema:"", vista:"lista",
+                dirty:false, saving:false, rev:0, cargadoEn:0 };
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(_){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(_){} }
+};
 
 /* ---------- utilidades ---------- */
 function h(tag, props, ...kids){
@@ -182,258 +243,294 @@ function h(tag, props, ...kids){
   return el;
 }
 const digits = s => String(s || "").replace(/\D/g, "");
-const waUrl = t => { const d = digits(t); return "https://wa.me/" + (d.length === 9 ? "51" : "") + d; };
-const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-function hoyISO(){ const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-function fmtFecha(iso){ const p = String(iso).split("-"); return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso; }
-function setStatus(txt, kind){ const s = $("status"); s.textContent = txt || ""; s.className = "status " + (kind || ""); }
+const waUrl  = t => { const d = digits(t); return "https://wa.me/" + (d.length === 9 ? "51" : "") + d; };
+const telUrl = t => { const d = digits(t); return "tel:" + (d.length === 9 ? "+51" + d : d.length >= 10 ? "+" + d : d); };
+const pad = n => String(n).padStart(2, "0");
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); };
+function addDays(iso, n){ const [y,m,d] = iso.split("-").map(Number); const t = new Date(y, m-1, d+n); return t.getFullYear() + "-" + pad(t.getMonth()+1) + "-" + pad(t.getDate()); }
+function dt(iso){ const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); }
+function etiquetaFecha(iso){
+  let t = dt(iso).toLocaleDateString("es-PE", { weekday:"long", day:"numeric", month:"long" });
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  return (iso === hoyISO() ? "Hoy · " : "") + t;
+}
+const fechaCorta = iso => dt(iso).toLocaleDateString("es-PE", { weekday:"short", day:"numeric", month:"short" });
+const ES = { Presente:"Vino", Tarde:"Tarde", "Faltó":"No vino" };
 
-async function api(action, extra){
-  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(CONFIG.scriptUrl)) throw new Error("Falta configurar la URL del script (scriptUrl).");
-  const res = await fetch(CONFIG.scriptUrl, { method:"POST", body: JSON.stringify(Object.assign({ action, pin: state.pin }, extra || {})) });
+async function api(action, extra, sinToken){
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(CONFIG.scriptUrl)) throw new Error("Falta configurar la dirección del script (scriptUrl).");
+  const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 30000);
+  let res;
+  try{
+    res = await fetch(CONFIG.scriptUrl, { method:"POST", signal: ctl.signal,
+      body: JSON.stringify(Object.assign({ action }, sinToken ? {} : { token: state.token }, extra || {})) });
+  }catch(_){ throw new Error("Sin conexión o el servidor no responde. Revisa tu internet."); }
+  finally{ clearTimeout(to); }
   let out;
-  try{ out = await res.json(); }catch(_){ throw new Error("El servidor no respondió bien. Revisa que el acceso del script sea «Cualquier persona»."); }
+  try{ out = await res.json(); }catch(_){ throw new Error("El servidor no respondió bien. Avisa al coordinador."); }
   if (!out.ok) throw new Error(out.error || "Error desconocido");
   return out;
 }
 
 /* ---------- entrada ---------- */
-async function entrar(pin, nombre, recordar){
-  state.pin = pin; state.nombre = nombre;
-  state.data = await api("datos");
-  try{ if (recordar) localStorage.setItem("adem_prof", JSON.stringify({ pin, nombre })); else localStorage.removeItem("adem_prof"); }catch(_){}
-  iniciarApp();
-}
+function setLoginErr(t){ $("loginErr").textContent = t || ""; }
+$("verClv").addEventListener("click", () => {
+  const p = $("clv"); const ver = p.type === "password";
+  p.type = ver ? "text" : "password"; $("verClv").textContent = ver ? "🙈 Ocultar" : "👁 Ver";
+});
 $("loginForm").addEventListener("submit", async ev => {
   ev.preventDefault();
-  const pin = $("pin").value.trim(), nombre = $("prof").value.trim();
-  $("loginErr").textContent = "";
-  if (!pin || !nombre){ $("loginErr").textContent = "Escribe tu nombre y el código de acceso."; return; }
+  const usuario = $("usr").value.trim().toLowerCase(), clave = $("clv").value.trim();
+  setLoginErr("");
+  if (!usuario || !clave){ setLoginErr("Escribe tu usuario y tu clave."); return; }
   const btn = $("loginBtn"); btn.disabled = true; btn.textContent = "Entrando…";
-  try{ await entrar(pin, nombre, $("rec").checked); }
-  catch(err){ state.pin = ""; $("loginErr").textContent = err.message; }
+  try{
+    const out = await api("login", { usuario, clave }, true);
+    state.token = out.token; store.set("adem_token", out.token);
+    await cargarDatos(); iniciarApp();
+  }catch(err){ setLoginErr(err.message); }
   finally{ btn.disabled = false; btn.textContent = "Entrar"; }
 });
-$("logout").addEventListener("click", () => {
-  try{ localStorage.removeItem("adem_prof"); }catch(_){}
-  location.reload();
-});
-(async function auto(){
-  try{
-    const g = JSON.parse(localStorage.getItem("adem_prof") || "null");
-    if (g && g.pin && g.nombre){
-      $("pin").value = g.pin; $("prof").value = g.nombre;
-      $("loginBtn").disabled = true; $("loginBtn").textContent = "Entrando…";
-      try{ await entrar(g.pin, g.nombre, true); }
-      catch(err){ state.pin = ""; $("loginErr").textContent = err.message; }
-      $("loginBtn").disabled = false; $("loginBtn").textContent = "Entrar";
-    }
-  }catch(_){}
+(async function restaurar(){
+  const msg = (() => { try{ const m = sessionStorage.getItem("adem_msg"); sessionStorage.removeItem("adem_msg"); return m; }catch(_){ return null; } })();
+  if (msg) setLoginErr(msg);
+  const t = store.get("adem_token");
+  if (!t) return;
+  state.token = t; $("cargando").hidden = false;
+  try{ await cargarDatos(); iniciarApp(); }
+  catch(err){
+    state.token = ""; if (/Sesión/.test(err.message)) store.del("adem_token"); else setLoginErr(err.message);
+  }finally{ $("cargando").hidden = true; }
 })();
 
+async function cargarDatos(){
+  const out = await api("datos");
+  state.perfil = out.perfil;
+  state.data = { alumnos: out.alumnos.slice().sort((a,b) => a.nombre.localeCompare(b.nombre, "es")), asistencias: out.asistencias, clases: out.clases };
+  state.cargadoEn = Date.now();
+}
+function salir(msg){
+  store.del("adem_token");
+  try{ if (msg) sessionStorage.setItem("adem_msg", msg); }catch(_){}
+  state.dirty = false; location.reload();
+}
+
 /* ---------- panel ---------- */
-function listaTalleres(){
-  const base = CONFIG.talleres.slice();
-  state.data.alumnos.forEach(a => { if (!base.some(t => t.n === a.taller)) base.push({ n:a.taller, e:"📘", c:"#D3DBF5" }); });
-  return base;
-}
 function iniciarApp(){
-  $("login").hidden = true; $("app").hidden = false; $("savebar").hidden = false; $("logout").hidden = false;
-  state.fecha = hoyISO(); $("fecha").value = state.fecha;
-  const tl = listaTalleres();
-  const con = tl.find(t => state.data.alumnos.some(a => a.taller === t.n));
-  state.taller = (con || tl[0]).n;
-  renderTalleres(); cargarMarcas(); render();
+  $("login").hidden = true; $("app").hidden = false;
+  const p = state.perfil, est = CONFIG.talleres[p.taller] || { e:"📘", c:"#7FA1FF" };
+  document.documentElement.style.setProperty("--c", est.c);
+  $("hTitulo").textContent = est.e + " " + p.taller;
+  $("hSub").textContent = p.edadMin + " a " + p.edadMax + " años · Prof. " + p.profesor;
+  state.fecha = hoyISO(); cargarMarcas(); render();
+  if (!store.get("adem_ayuda")){ $("ayuda").hidden = false; store.set("adem_ayuda", "1"); }
 }
-function renderTalleres(){
-  const box = $("talleres"); box.textContent = "";
-  listaTalleres().forEach(t => {
-    const n = state.data.alumnos.filter(a => a.taller === t.n).length;
-    const b = h("button", { type:"button", class:"tb" + (t.n === state.taller ? " on" : ""), "aria-pressed": String(t.n === state.taller),
-      text: t.e + " " + t.n + " (" + n + ")", onclick: () => cambiarTaller(t.n) });
-    b.style.setProperty("--c", t.c); box.append(b);
-  });
-}
-function confirmarCambios(){ return !state.dirty || confirm("Tienes cambios sin guardar. ¿Descartarlos?"); }
-function cambiarTaller(n){
-  if (n === state.taller || !confirmarCambios()) return;
-  state.taller = n; renderTalleres(); cargarMarcas(); render();
-}
-$("fecha").addEventListener("change", () => {
-  const v = $("fecha").value;
-  if (!v){ $("fecha").value = state.fecha; return; }
-  if (!confirmarCambios()){ $("fecha").value = state.fecha; return; }
-  state.fecha = v; cargarMarcas(); render();
-});
 function cargarMarcas(){
   state.marks = {};
-  state.data.asistencias.filter(r => r.taller === state.taller && r.fecha === state.fecha)
-    .forEach(r => { state.marks[r.codigo] = { estado: r.estado, obs: r.obs }; });
-  const c = state.data.clases.find(r => r.taller === state.taller && r.fecha === state.fecha);
-  $("tema").value = c ? c.tema : "";
-  state.dirty = false; setStatus("");
+  state.data.asistencias.filter(r => r.fecha === state.fecha).forEach(r => { state.marks[r.codigo] = { estado:r.estado, obs:r.obs }; });
+  const c = state.data.clases.find(r => r.fecha === state.fecha);
+  state.tema = c ? c.tema : ""; $("tema").value = state.tema;
+  state.dirty = false; setGuardado("ok");
 }
-$("tema").addEventListener("input", () => { state.dirty = true; });
+function render(){ renderFecha(); renderLista(); updateProgreso(); if (state.vista === "hist") renderHist(); }
+function renderFecha(){
+  $("fechaTxt").textContent = etiquetaFecha(state.fecha); $("fecha").value = state.fecha;
+  $("hoyBtn").hidden = state.fecha === hoyISO();
+}
 
-function alumnosTaller(){
-  return state.data.alumnos.filter(a => a.taller === state.taller).sort((a,b) => a.nombre.localeCompare(b.nombre, "es"));
+/* fecha */
+async function cambiarFecha(iso){
+  if (!iso || iso === state.fecha){ renderFecha(); return; }
+  if (state.dirty){
+    const ok = await guardarAhora();
+    if (!ok && state.dirty && !confirm("No se pudieron guardar tus últimos cambios. Si cambias de día se perderán. ¿Cambiar igual?")){ renderFecha(); return; }
+  }
+  state.fecha = iso; cargarMarcas(); render();
 }
+$("ayer").addEventListener("click", () => cambiarFecha(addDays(state.fecha, -1)));
+$("manana").addEventListener("click", () => cambiarFecha(addDays(state.fecha, 1)));
+$("hoyBtn").addEventListener("click", () => cambiarFecha(hoyISO()));
+$("fecha").addEventListener("change", ev => cambiarFecha(ev.target.value));
+$("fecha").addEventListener("click", ev => { try{ ev.target.showPicker && ev.target.showPicker(); }catch(_){} });
+
+/* niños */
 function statsAlumno(a){
-  const reg = state.data.asistencias.filter(r => r.taller === state.taller);
-  const total = new Set(reg.map(r => r.fecha)).size;
-  const mias = reg.filter(r => r.codigo === a.codigo);
-  return { total, asist: mias.filter(r => r.estado !== "Faltó").length,
-           p: mias.filter(r => r.estado === "Presente").length, t: mias.filter(r => r.estado === "Tarde").length, f: mias.filter(r => r.estado === "Faltó").length };
+  const mias = state.data.asistencias.filter(r => r.codigo === a.codigo);
+  return { p: mias.filter(r => r.estado === "Presente").length, t: mias.filter(r => r.estado === "Tarde").length, f: mias.filter(r => r.estado === "Faltó").length };
 }
-
 function buildCard(a, i){
   const m = state.marks[a.codigo] || {};
   const est = m.estado || "";
-  const st = statsAlumno(a);
-  const tel = digits(a.telefono);
   const card = h("article", { class: "al" + (est ? " s-" + est : "") });
   card.dataset.i = i;
-  card.append(
-    h("div", { class:"al-top" },
-      h("div", { class:"num", text: String(i + 1) }),
-      h("div", null,
-        h("div", { class:"nm", text: a.nombre }),
-        h("div", { class:"meta", text: a.edad + " años · " + a.apoderado }))),
-    h("div", { class:"chips" },
-      tel ? h("a", { class:"chip link", href:"tel:" + tel, text:"📞 " + a.telefono }) : null,
-      tel ? h("a", { class:"chip link", href: waUrl(a.telefono), target:"_blank", rel:"noopener", text:"💬 WhatsApp" }) : null,
-      a.alergias ? h("span", { class:"chip alerg", text:"⚠️ " + a.alergias }) : null,
-      st.total ? h("span", { class:"chip", text:"Asistió " + st.asist + " de " + st.total }) : null));
+  card.append(h("div", { class:"al-top" },
+    h("div", { class:"num", text:String(i + 1) }),
+    h("div", null, h("div", { class:"nm", text:a.nombre }), h("div", { class:"meta", text: a.edad + " años · " + a.apoderado }))));
+  if (a.alergias) card.append(h("div", { class:"alerg", text:"⚠️ Ojo: " + a.alergias }));
   const seg = h("div", { class:"seg", role:"group", "aria-label":"Asistencia de " + a.nombre });
-  [["Presente","✅ Presente"],["Tarde","⏰ Tarde"],["Faltó","❌ Faltó"]].forEach(([val, label]) => {
+  [["Presente","✅"],["Tarde","⏰"],["Faltó","❌"]].forEach(([val, ico]) => {
     seg.append(h("button", { type:"button", class:"sb sb-" + val + (est === val ? " on" : ""), "aria-pressed": String(est === val),
-      text: label, onclick: () => marcar(a, val, card) }));
+      onclick: () => marcar(a, val, card) }, h("span", { text:ico }), ES[val]));
   });
   card.append(seg);
-  card.append(h("details", { open: m.obs ? "" : null },
-    h("summary", { text:"📝 Nota sobre este niño" }),
-    h("input", { type:"text", maxlength:"200", value: m.obs || "", placeholder:"Se guarda junto con la asistencia",
-      onchange: ev => { const mm = state.marks[a.codigo] || (state.marks[a.codigo] = { estado:"", obs:"" }); mm.obs = ev.target.value; state.dirty = true; } })));
+  const tel = digits(a.telefono);
+  const acts = h("div", { class:"acts" },
+    tel ? h("a", { class:"act", href: telUrl(a.telefono), text:"📞 Llamar" }) : null,
+    tel ? h("a", { class:"act", href: waUrl(a.telefono), target:"_blank", rel:"noopener", text:"💬 WhatsApp" }) : null,
+    h("button", { type:"button", class:"act", text: m.obs ? "📝 Ver nota" : "📝 Nota", onclick: () => {
+      const box = card.querySelector(".nota"); box.hidden = !box.hidden; if (!box.hidden) box.querySelector("input").focus(); } }));
+  card.append(acts);
+  card.append(h("div", { class:"nota", hidden: m.obs ? null : "" },
+    h("input", { class:"inp", type:"text", maxlength:"200", value: m.obs || "", placeholder:"Escribe una nota sobre este niño",
+      onchange: ev => { const mm = state.marks[a.codigo] || (state.marks[a.codigo] = { estado:"", obs:"" }); mm.obs = ev.target.value; marcarCambio(); } })));
   return card;
 }
 function marcar(a, val, card){
   const m = state.marks[a.codigo] || (state.marks[a.codigo] = { estado:"", obs:"" });
   m.estado = m.estado === val ? "" : val;
-  state.dirty = true; setStatus("Cambios sin guardar", "warn");
   card.replaceWith(buildCard(a, +card.dataset.i));
-  updateCounts();
+  updateProgreso(); marcarCambio();
 }
-
-function renderList(){
+function renderLista(){
   const box = $("lista"); box.textContent = "";
-  const all = alumnosTaller();
-  if (!all.length){
-    box.append(h("div", { class:"vacio", text:"Aún no hay niños confirmados en este taller. Pídele al coordinador que confirme los registros." }));
+  const al = state.data.alumnos;
+  $("todos").hidden = !al.length; $("prog").hidden = !al.length;
+  if (!al.length){
+    box.append(h("div", { class:"vacio" }, "Aún no hay niños confirmados en tu salón.", h("br"), "Cuando el coordinador confirme los registros, aparecerán aquí."));
     return;
   }
-  const q = norm(state.buscar.trim());
-  let shown = 0;
-  all.forEach((a, i) => {
-    if (q && !norm(a.nombre).includes(q)) return;
-    box.append(buildCard(a, i)); shown++;
-  });
-  if (!shown) box.append(h("div", { class:"vacio", text:"Nadie coincide con la búsqueda." }));
+  al.forEach((a, i) => box.append(buildCard(a, i)));
 }
-$("buscar").addEventListener("input", ev => { state.buscar = ev.target.value; renderList(); });
 $("todos").addEventListener("click", () => {
-  alumnosTaller().forEach(a => {
-    const m = state.marks[a.codigo] || (state.marks[a.codigo] = { estado:"", obs:"" });
-    if (!m.estado) m.estado = "Presente";
-  });
-  state.dirty = true; setStatus("Cambios sin guardar", "warn"); renderList(); updateCounts();
+  state.data.alumnos.forEach(a => { const m = state.marks[a.codigo] || (state.marks[a.codigo] = { estado:"", obs:"" }); if (!m.estado) m.estado = "Presente"; });
+  renderLista(); updateProgreso(); marcarCambio();
 });
-
-function updateCounts(){
-  const al = alumnosTaller();
-  const c = { Presente:0, Tarde:0, "Faltó":0 };
+function updateProgreso(){
+  const al = state.data.alumnos; const c = { Presente:0, Tarde:0, "Faltó":0 };
   al.forEach(a => { const e = (state.marks[a.codigo] || {}).estado; if (e) c[e]++; });
-  const sin = al.length - c.Presente - c.Tarde - c["Faltó"];
+  const marc = c.Presente + c.Tarde + c["Faltó"];
+  $("progTxt").textContent = "Marcados: " + marc + " de " + al.length;
+  $("progBar").style.width = al.length ? Math.round(marc * 100 / al.length) + "%" : "0%";
   const box = $("cnt"); box.textContent = "";
-  box.append(h("span", { text:"✅ " + c.Presente }), h("span", { text:"⏰ " + c.Tarde }), h("span", { text:"❌ " + c["Faltó"] }), h("span", { text:"Sin marcar: " + sin }));
+  box.append(h("span", { text:"✅ Vinieron: " + c.Presente }), h("span", { text:"⏰ Tarde: " + c.Tarde }), h("span", { text:"❌ No vinieron: " + c["Faltó"] }));
 }
+$("tema").addEventListener("input", ev => { state.tema = ev.target.value; marcarCambio(); });
 
-/* ---------- resumen ---------- */
-function renderResumen(){
-  const box = $("vResumen"); box.textContent = "";
-  const al = alumnosTaller();
-  const reg = state.data.asistencias.filter(r => r.taller === state.taller);
-  const fechas = [...new Set(reg.map(r => r.fecha))].sort();
-  if (!al.length){ box.append(h("div", { class:"vacio", text:"Sin niños confirmados en este taller." })); return; }
-  box.append(h("p", { text: "Clases registradas: " + fechas.length, style:"font-weight:600" }));
-  const tbl = h("table", null,
-    h("thead", null, h("tr", null, ["Niño/a","✅","⏰","❌","% asistencia"].map(t => h("th", { text:t })))),
-    h("tbody", null, al.map(a => {
-      const s = statsAlumno(a);
-      const pct = s.total ? Math.round(s.asist * 100 / s.total) + "%" : "—";
-      return h("tr", null, h("td", { text:a.nombre }), h("td", { text:String(s.p) }), h("td", { text:String(s.t) }), h("td", { text:String(s.f) }), h("td", { text:pct }));
-    })));
-  box.append(h("div", { class:"tw" }, tbl));
-  if (fechas.length){
-    box.append(h("h2", { text:"Clases anteriores" }));
-    const t2 = h("table", null,
-      h("thead", null, h("tr", null, ["Fecha","Tema","Asistieron"].map(t => h("th", { text:t })))),
-      h("tbody", null, fechas.slice().reverse().map(f => {
-        const c = state.data.clases.find(r => r.taller === state.taller && r.fecha === f);
-        const asist = reg.filter(r => r.fecha === f && r.estado !== "Faltó").length;
-        return h("tr", null, h("td", { text: fmtFecha(f) }), h("td", { text: c && c.tema ? c.tema : "—", style:"text-align:left" }), h("td", { text: asist + " de " + al.length }));
-      })));
-    box.append(h("div", { class:"tw" }, t2));
-  }
+/* ---------- guardado automático ---------- */
+let saveTimer = null, retryTimer = null, volverOk = null;
+function setGuardado(kind, msg){
+  const s = $("status"); s.textContent = ""; s.className = "status " + kind;
+  clearTimeout(volverOk);
+  if (kind === "ok") s.append(msg || "✅ Todo guardado");
+  else if (kind === "pend") s.append("✏️ Guardando en un momento…");
+  else if (kind === "saving") s.append("⏳ Guardando…");
+  else if (kind === "err"){ s.append("⚠️ No se guardó. " + (msg || ""), h("button", { type:"button", text:"Reintentar", onclick: () => guardarAhora() })); }
 }
-
-function setVista(v){
-  state.vista = v;
-  $("vLista").hidden = v !== "lista"; $("vResumen").hidden = v !== "resumen";
-  $("tabLista").classList.toggle("on", v === "lista"); $("tabResumen").classList.toggle("on", v === "resumen");
-  $("guardar").hidden = v !== "lista"; $("cnt").hidden = v !== "lista";
-  if (v === "resumen") renderResumen();
+function marcarCambio(){
+  state.dirty = true; state.rev++; setGuardado("pend");
+  clearTimeout(saveTimer); saveTimer = setTimeout(guardarAhora, 900);
 }
-$("tabLista").addEventListener("click", () => setVista("lista"));
-$("tabResumen").addEventListener("click", () => setVista("resumen"));
-
-function render(){ renderList(); updateCounts(); if (state.vista === "resumen") renderResumen(); }
-
-/* ---------- guardar ---------- */
-$("guardar").addEventListener("click", async () => {
-  const items = Object.keys(state.marks).filter(c => state.marks[c].estado)
-    .map(c => ({ codigo:c, estado:state.marks[c].estado, obs:state.marks[c].obs || "" }));
-  const tema = $("tema").value.trim();
-  if (!items.length && !tema){ setStatus("Marca al menos a un niño antes de guardar.", "warn"); return; }
-  const btn = $("guardar"); btn.disabled = true; btn.textContent = "Guardando…"; setStatus("");
+function itemsActuales(){
+  return Object.keys(state.marks).filter(c => state.marks[c].estado).map(c => ({ codigo:c, estado:state.marks[c].estado, obs:state.marks[c].obs || "" }));
+}
+function aplicarLocal(fecha, tema, items){
+  state.data.asistencias = state.data.asistencias.filter(r => r.fecha !== fecha).concat(items.map(i => ({ fecha, codigo:i.codigo, estado:i.estado, obs:i.obs })));
+  const c = state.data.clases.find(r => r.fecha === fecha);
+  if (c) c.tema = tema; else if (tema) state.data.clases.push({ fecha, tema });
+}
+async function guardarAhora(){
+  clearTimeout(saveTimer); clearTimeout(retryTimer);
+  if (!state.dirty) return true;
+  if (state.saving) return false;
+  state.saving = true; setGuardado("saving");
+  const rev = state.rev, fecha = state.fecha, tema = state.tema.trim(), items = itemsActuales();
+  let ok = false;
   try{
-    await api("guardar", { fecha: state.fecha, taller: state.taller, tema, profesor: state.nombre, items });
-    state.data = await api("datos");
-    state.dirty = false;
-    const hh = new Date();
-    setStatus("✅ Guardado a las " + String(hh.getHours()).padStart(2,"0") + ":" + String(hh.getMinutes()).padStart(2,"0"), "ok");
-    renderTalleres(); render();
+    await api("guardar", { fecha, tema, items });
+    aplicarLocal(fecha, tema, items); ok = true;
   }catch(err){
-    setStatus("❌ No se guardó: " + err.message, "bad");
-    if (/incorrecto/i.test(err.message)) setTimeout(() => $("logout").click(), 1500);
-  }finally{ btn.disabled = false; btn.textContent = "💾 Guardar asistencia"; }
-});
+    if (/Sesión/.test(err.message)){ state.saving = false; salir(err.message); return false; }
+    setGuardado("err", err.message);
+    retryTimer = setTimeout(guardarAhora, 10000);
+  }finally{ state.saving = false; }
+  if (ok){
+    if (state.rev === rev){ state.dirty = false; setGuardado("ok"); if (state.vista === "hist") renderHist(); }
+    else return guardarAhora();   // hubo cambios mientras se guardaba
+  }
+  return ok;
+}
 window.addEventListener("beforeunload", ev => { if (state.dirty){ ev.preventDefault(); ev.returnValue = ""; } });
 
-/* ---------- imprimir ---------- */
-$("imprimir").addEventListener("click", () => {
-  const al = alumnosTaller(); if (!al.length) return;
-  const pa = $("printArea"); pa.textContent = "";
-  pa.append(h("h2", { text: state.taller + " — Lista de asistencia" }), h("p", { text: "Fecha: " + fmtFecha(state.fecha) + "   ·   Profesor: " + state.nombre }));
-  const cols = ["N°","Niño/a","Edad","Apoderado","Teléfono","Alergias"];
+/* ---------- actualizar / salir / ayuda ---------- */
+async function refrescar(silencioso){
+  if (state.dirty){ const ok = await guardarAhora(); if (!ok) return; }
+  try{
+    await cargarDatos(); if (!state.dirty) cargarMarcas(); render();
+    if (!silencioso){ setGuardado("ok", "🔄 Lista actualizada"); volverOk = setTimeout(() => { if (!state.dirty) setGuardado("ok"); }, 2500); }
+  }catch(err){
+    if (/Sesión/.test(err.message)) salir(err.message); else if (!silencioso) setGuardado("err", err.message);
+  }
+}
+$("btnRefrescar").addEventListener("click", () => refrescar(false));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !state.dirty && state.token && Date.now() - state.cargadoEn > 120000) refrescar(true); });
+$("btnSalir").addEventListener("click", async () => {
+  if (state.dirty){ await guardarAhora(); if (state.dirty && !confirm("Hay cambios sin guardar. ¿Salir igual?")) return; }
+  if (confirm("¿Salir de tu cuenta?")) salir();
+});
+$("btnAyuda").addEventListener("click", () => { $("ayuda").hidden = false; });
+$("ayudaOk").addEventListener("click", () => { $("ayuda").hidden = true; });
+
+/* ---------- pestañas ---------- */
+function setVista(v){
+  state.vista = v;
+  $("vLista").hidden = v !== "lista"; $("vHist").hidden = v !== "hist";
+  $("tabLista").classList.toggle("on", v === "lista"); $("tabHist").classList.toggle("on", v === "hist");
+  if (v === "hist") renderHist();
+  scrollTo(0, 0);
+}
+$("tabLista").addEventListener("click", () => setVista("lista"));
+$("tabHist").addEventListener("click", () => setVista("hist"));
+
+/* ---------- historial ---------- */
+function renderHist(){
+  const box = $("vHist"); box.textContent = "";
+  const al = state.data.alumnos, reg = state.data.asistencias;
+  const fechas = [...new Set(reg.map(r => r.fecha))].sort();
+  box.append(h("h2", { text:"Mis niños (" + fechas.length + (fechas.length === 1 ? " clase)" : " clases)") }));
+  if (!al.length) box.append(h("div", { class:"vacio", text:"Aún no hay niños confirmados en tu salón." }));
+  al.forEach(a => {
+    const s = statsAlumno(a), total = fechas.length;
+    const pct = total ? Math.round((s.p + s.t) * 100 / total) : null;
+    const cls = pct == null ? "n" : pct >= 80 ? "g" : pct >= 60 ? "y" : "r";
+    box.append(h("div", { class:"hi" },
+      h("div", { class:"r" }, h("span", { text:a.nombre }), h("span", { class:"pct " + cls, text: pct == null ? "—" : pct + "%" })),
+      h("div", { class:"d", text:"Vino " + s.p + " · Tarde " + s.t + " · No vino " + s.f })));
+  });
+  if (fechas.length){
+    box.append(h("h2", { text:"Clases anteriores (toca una para verla)" }));
+    fechas.slice().reverse().forEach(f => {
+      const c = state.data.clases.find(r => r.fecha === f);
+      const vinieron = reg.filter(r => r.fecha === f && r.estado !== "Faltó").length;
+      box.append(h("button", { type:"button", class:"clase", onclick: async () => { setVista("lista"); await cambiarFecha(f); } },
+        h("b", { text: fechaCorta(f) + (c && c.tema ? " — " + c.tema : "") }),
+        h("span", { text: vinieron + " de " + al.length + " vinieron" })));
+    });
+  }
+  if (al.length) box.append(h("button", { type:"button", class:"btn sec", text:"🖨️ Imprimir lista en papel", onclick: imprimir }));
+}
+function imprimir(){
+  const al = state.data.alumnos; if (!al.length) return;
+  const p = state.perfil, pa = $("printArea"); pa.textContent = "";
+  pa.append(h("h2", { text: p.taller + " · " + p.edadMin + " a " + p.edadMax + " años — Lista de asistencia" }),
+            h("p", { text: "Profesor: " + p.profesor }));
   const blank = [1,2,3,4,5,6];
   pa.append(h("table", { class:"pt" },
-    h("thead", null, h("tr", null, cols.map(c => h("th", { text:c })), blank.map(() => h("th", { text:"", style:"width:2.2rem" })))),
+    h("thead", null, h("tr", null, ["N°","Niño/a","Edad","Apoderado","Teléfono","Alergias"].map(c => h("th", { text:c })), blank.map(() => h("th", { style:"width:2.2rem" })))),
     h("tbody", null, al.map((a, i) => h("tr", null,
-      h("td", { text:String(i + 1) }), h("td", { text:a.nombre, style:"text-align:left" }), h("td", { text:String(a.edad) }),
-      h("td", { text:a.apoderado, style:"text-align:left" }), h("td", { text:a.telefono }), h("td", { text:a.alergias, style:"text-align:left" }),
-      blank.map(() => h("td", { text:"" })))))));
+      h("td", { text:String(i + 1) }), h("td", { text:a.nombre }), h("td", { text:String(a.edad) }),
+      h("td", { text:a.apoderado }), h("td", { text:a.telefono }), h("td", { text:a.alergias }), blank.map(() => h("td")))))));
   document.body.classList.add("printing"); window.print();
-});
+}
 window.addEventListener("afterprint", () => document.body.classList.remove("printing"));
 </script>
 </body>
